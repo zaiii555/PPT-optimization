@@ -1,0 +1,4 @@
+interface:
+  display_name: "PPT 编辑式排版"
+  short_description: "按演示距离和页面目的重排幻灯片，自动校验层级、字体、间距与配色"
+  default_prompt: "请使用 $editorial-ppt 优化这份课堂汇报，逐页突出结论与证据，保留原始数据，交付可编辑的 PPTX。"
