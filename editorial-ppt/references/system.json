@@ -1,19 +1,129 @@
 {
   "scenes": {
-    "screen":    {"floor":18, "sizes":[36,22,16,11,9]},
-    "small":     {"floor":20, "sizes":[32,22,16,10,9]},
-    "classroom": {"floor":24, "sizes":[32,24,16,10,9]},
-    "hall":      {"floor":32, "sizes":[44,32,18,11,9]}
+    "screen": {
+      "floor": 18,
+      "sizes": [
+        36,
+        22,
+        16,
+        11,
+        9
+      ]
+    },
+    "small": {
+      "floor": 20,
+      "sizes": [
+        32,
+        22,
+        16,
+        10,
+        9
+      ]
+    },
+    "classroom": {
+      "floor": 24,
+      "sizes": [
+        32,
+        24,
+        16,
+        10,
+        9
+      ]
+    },
+    "hall": {
+      "floor": 32,
+      "sizes": [
+        44,
+        32,
+        18,
+        11,
+        9
+      ]
+    }
   },
   "profiles": {
-    "source-han": ["Source Han Sans CN Bold","Source Han Sans CN Medium","Source Han Sans CN Regular"],
-    "pingfang": ["PingFang SC Semibold","PingFang SC Medium","PingFang SC Regular"],
-    "puhuiti": ["Alibaba PuHuiTi B","Alibaba PuHuiTi M","Alibaba PuHuiTi R"],
-    "source-han-fallback": ["Source Han Sans CN Heavy","Source Han Sans CN Bold","Source Han Sans CN Regular"]
+    "source-han": [
+      "Source Han Sans CN Bold",
+      "Source Han Sans CN Medium",
+      "Source Han Sans CN Regular"
+    ],
+    "pingfang": [
+      "PingFang SC Semibold",
+      "PingFang SC Medium",
+      "PingFang SC Regular"
+    ],
+    "puhuiti": [
+      "Alibaba PuHuiTi B",
+      "Alibaba PuHuiTi M",
+      "Alibaba PuHuiTi R"
+    ],
+    "source-han-fallback": [
+      "Source Han Sans CN Heavy",
+      "Source Han Sans CN Bold",
+      "Source Han Sans CN Regular"
+    ]
   },
   "colors": {
-    "light": {"paper":"FAFAF8","primary":"214C4B","accent":"994931","ink":"23272A","muted":"636363","quiet":"707070"},
-    "dark":  {"paper":"161B1D","primary":"A7D1CA","accent":"E9AB92","ink":"F4F4F4","muted":"B1B1B1","quiet":"999999"}
+    "light": {
+      "paper": "FAFAF8",
+      "primary": "214C4B",
+      "accent": "994931",
+      "ink": "23272A",
+      "muted": "636363",
+      "quiet": "707070"
+    },
+    "dark": {
+      "paper": "161B1D",
+      "primary": "A7D1CA",
+      "accent": "E9AB92",
+      "ink": "F4F4F4",
+      "muted": "B1B1B1",
+      "quiet": "999999"
+    }
   },
-  "spacing": {"zh":1.2,"en":1.0,"body":1.7,"before":1.0,"tracking1000":-10,"titleTracking1000":-10}
+  "spacing": {
+    "zh": 1.2,
+    "en": 1.0,
+    "body": 1.7,
+    "before": 1.0,
+    "tracking1000": -10,
+    "titleTracking1000": -10
+  },
+  "components": [
+    "title",
+    "metric",
+    "description",
+    "label",
+    "body",
+    "positioning",
+    "caption",
+    "conclusion",
+    "timeline",
+    "source",
+    "other"
+  ],
+  "editorial3": {
+    "excluded": [
+      "Microsoft YaHei",
+      "微软雅黑"
+    ],
+    "primary": "Source Han Sans CN",
+    "weights": {
+      "Bold": 700,
+      "Heavy": 900,
+      "Regular": 400
+    },
+    "allowedSecondary": [
+      "note",
+      "hint",
+      "source"
+    ],
+    "version": "3.0.0"
+  },
+  "editorial4": {
+    "version": "4.0.0",
+    "accent": "873F46",
+    "heightRatio": 0.8,
+    "lineGrowth": 0.25
+  }
 }

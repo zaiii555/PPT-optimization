@@ -1,4 +1,4 @@
-# PPT optimization
+# PPT optimization · editorial-ppt 5.0.0
 
 一款面向中文 PowerPoint 的 Codex Skill。它先判断每页要让观众看懂什么，再选择版式，并按观看距离统一字号、字重与间距。适用于课堂汇报、论文答辩和项目提案。
 
@@ -17,8 +17,8 @@
 
 ## 快速开始
 
-1. 在 GitHub 选择 **Code → Download ZIP** 并解压。将其中的 [editorial-ppt](editorial-ppt/) 文件夹完整放入 Codex 的技能目录，例如 `~/.codex/skills/`。确认文件路径为 `~/.codex/skills/editorial-ppt/SKILL.md`。
-2. 在能编辑和渲染演示文稿的 Codex 环境中，附上 PPTX。排字脚本需要 Python 3.9 或更高版本，仅使用标准库。仓库不附带字体，请确认放映设备上的字体可用。
+1. 下载 [editorial-ppt 5.0.0 安装包](editorial-ppt-5.0.0.zip) 并解压。将其中的 [editorial-ppt](editorial-ppt/) 文件夹完整放入 Codex 的技能目录，例如 `~/.codex/skills/`。确认文件路径为 `~/.codex/skills/editorial-ppt/SKILL.md`。
+2. 在能编辑和渲染演示文稿的 Codex 环境中，附上 PPTX。新版脚本需要 Python 3.9+ 和 fontTools。原生渲染验收还需 Windows、PowerPoint、pywin32 和 Pillow。仓库不附带字体，请确认放映设备上的字体可用。
 3. 输入以下提示词，按实际情况替换场景和限制。
 
 > 使用 $editorial-ppt 优化这份答辩 PPT。最后一排距离屏幕约 5 米。保留原始数据、图表、引用和页数，允许改写标题。逐页检查投影可读性，另存为可编辑的 PPTX，并列出仍需复核的页面。
@@ -41,17 +41,15 @@
 
 远处观众必须读到的内容放在 L1 或 L2。全套优先使用一至两个字体家族、一种主色、一种强调色及中性色。可在 [参数配置](editorial-ppt/references/system.json) 中查看预设。
 
-## 自动检查的范围
+## 5.0.0 更新
 
-Codex 结合演示编辑工具完成内容判断和布局调整。[Python 脚本](editorial-ppt/scripts/typography.py) 负责扫描、应用和核对文字样式。它不会自行移动图形或重写文字。单独运行时，先生成计划，再逐页填写任务、主旨、布局与段落层级。
+- 当页面包含三步有向流程和两组清单时，可按参考页试排多种栏宽，结合真实字体宽度和可用高度选择布局。
+- 图标和说明独立定位，原生连接线随节点移动。验收时分别检查端点连接、箭头两侧的可见留白、栏题归属和行内对齐。
+- 默认保留屏显内容。讲述版需要单独提供并授权使用的文案。仅在获得授权且符合条件时补入备注。
+- 保留第 3、4 版计划的处理入口。产品矩阵、复杂交互和局部修改继续走原有流程。
 
-```bash
-python editorial-ppt/scripts/typography.py scan layout.pptx plan.json --scene classroom
-# 按下方的计划填写说明检查并补全 plan.json，再运行后两条命令
-python editorial-ppt/scripts/typography.py fix layout.pptx plan.json styled.pptx
-python editorial-ppt/scripts/typography.py check styled.pptx plan.json
-```
+## 使用与检查
 
-脚本处理标准 Transitional PPTX，不覆盖已有文件。同一段内不同字色、粗体及字号可能被统一。对于公式、局部警示色、复杂混排和品牌锁定对象，请先检查原稿。脚本通过仅代表可检查的段落符合计划，仍需核对母版、图表标签、图片文字、实际字体和渲染效果。
+[第 5 版组合排版说明](editorial-ppt/references/process.md) 包含草案字段、运行步骤和验收方法。参考图的分区、图形和语义关系需要先由编辑者整理。自动光学检查适用于浅底深色线描，复杂背景和真实投影效果仍需人工复核。
 
-[执行流程](editorial-ppt/SKILL.md) · [版式决策](editorial-ppt/references/layout.md) · [字体与间距](editorial-ppt/references/typography.md) · [计划填写说明](editorial-ppt/references/automation.md)
+[技能入口](editorial-ppt/SKILL.md) · [版式决策](editorial-ppt/references/layout.md) · [字体与间距](editorial-ppt/references/typography.md) · [旧版计划说明](editorial-ppt/references/automation.md)

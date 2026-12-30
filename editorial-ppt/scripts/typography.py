@@ -3,6 +3,7 @@
 from pathlib import Path
 from xml.dom import minidom as dom
 from zipfile import ZipFile, BadZipFile
+import copy
 import argparse
 import json
 import posixpath
@@ -177,6 +178,12 @@ def scan(z, args):
     return plan
 
 def validate(plan):
+    require(not set(plan).intersection({'version','format','edit','locked','spans','scope','changes','baseline'}),
+            '旧版不支持新版计划或局部保护字段，请改用 editorial.py')
+    for page in plan['pages']:
+        for obj in [page,*page['items'].values()]:
+            require(not set(obj).intersection({'locked','spans','set','background','component','scope','changes'}),
+                    '旧版不支持局部保护，拒绝整段写入')
     sizes = plan['sizes']
     scene = plan['scene']
     spec = RULES['scenes'][scene]
@@ -350,7 +357,7 @@ def process(z, plan, dest=None):
         with ZipFile(dest,'x') as out:
             for info in z.infolist():
                 data = edited[info.filename] if info.filename in edited else z.read(info.filename)
-                out.writestr(info,data)
+                out.writestr(copy.copy(info),data)
     return dict(native_status='FAIL' if issues else 'PASS',slides=len(names),paragraphs=total,
                 families=sorted(families),font_family_count=len(families),errors=issues,review=notes,
                 scope='仅原生文本与表格段落。另核实字体可用性、母版、图表、图片、背景、几何和视觉效果。')
@@ -399,3 +406,4 @@ if __name__=='__main__':
     except (OSError,BadZipFile,ValueError,TypeError,KeyError,IndexError,ExpatError,AttributeError) as e:
         print(f'停止处理，请检查文件或计划。{e}',file=sys.stderr)
         sys.exit(2)
+
